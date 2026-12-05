@@ -1,6 +1,7 @@
 const FRAME_DIR =
   'Character_putting_on_glasses_8b685abe_1080p_gwr_video_mvp-ezgif-split%20(1)';
-const SOURCE_FRAME_COUNT = 238;
+const FRAME_CACHE_VERSION = '2';
+const SOURCE_FRAME_COUNT = 234;
 const ANCHOR_STRIDE = 8;
 const FETCH_CONCURRENCY = 6;
 const DECODE_CONCURRENCY = 3;
@@ -8,12 +9,12 @@ const SMOOTHING_LAMBDA = 15;
 const SETTLE_EPSILON = 0.00025;
 const FALLBACK_BG = '#070b0c';
 
-// Build deduplicated frame URLs (source video has 4:1 pulldown duplicates at 13, 18, ..., 238).
+// Build deduplicated frame URLs (source video has 4:1 pulldown duplicates at 13, 18, ..., 233).
 const FRAME_URLS = [];
 for (let i = 1; i <= SOURCE_FRAME_COUNT; i += 1) {
   if (i >= 13 && (i - 13) % 5 === 0) continue;
   const num = String(i).padStart(3, '0');
-  FRAME_URLS.push(`${FRAME_DIR}/ezgif-frame-${num}.jpg`);
+  FRAME_URLS.push(`${FRAME_DIR}/ezgif-frame-${num}.jpg?v=${FRAME_CACHE_VERSION}`);
 }
 
 const TOTAL_FRAMES = FRAME_URLS.length;
@@ -40,6 +41,7 @@ let rafId = null;
 let lastFrameTime = 0;
 let lastTargetIndex = Math.round(displayProgress * (TOTAL_FRAMES - 1));
 let lastDrawnSourceIndex = -1;
+let lastDrawnProgress = -1;
 let canvasWidth = 0;
 let canvasHeight = 0;
 
@@ -90,15 +92,54 @@ function drawCover(source) {
 
   const sw = source.width || 1920;
   const sh = source.height || 1080;
-  const scale = Math.max(canvasWidth / sw, canvasHeight / sh);
+  const isPortrait = canvasWidth < canvasHeight;
+
+  if (!isPortrait) {
+    const scale = Math.max(canvasWidth / sw, canvasHeight / sh);
+    const dw = sw * scale;
+    const dh = sh * scale;
+
+    // Preserve original desktop portrait framing while keeping top hair unclipped.
+    const dx = (canvasWidth - dw) * 0.54;
+    const dy = (canvasHeight - dh) * 0.14;
+
+    ctx.drawImage(source, dx, dy, dw, dh);
+    return;
+  }
+
+  // Mobile / portrait framing: reduce scale, center subject dynamically, and feather edges.
+  ctx.fillStyle = FALLBACK_BG;
+  ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+  const targetHeight = Math.min(
+    canvasHeight * 0.74,
+    Math.max(canvasHeight * 0.62, canvasWidth * 1.38)
+  );
+  const scale = Math.max(canvasWidth / sw, targetHeight / sh);
   const dw = sw * scale;
   const dh = sh * scale;
 
-  // Preserve original portrait framing while keeping top hair unclipped.
-  const dx = (canvasWidth - dw) * 0.54;
-  const dy = (canvasHeight - dh) * 0.14;
+  const t = Math.min(1, Math.max(0, displayProgress / 0.9));
+  const smoothT = t * t * (3 - 2 * t);
+  const focalX = 0.615 - 0.125 * smoothT;
+  const dx = Math.min(0, Math.max(canvasWidth - dw, canvasWidth * 0.5 - dw * focalX));
+  const dy = Math.round(canvasHeight * 0.08);
 
   ctx.drawImage(source, dx, dy, dw, dh);
+
+  const topFeatherEnd = dy + dh * 0.07;
+  const topGrad = ctx.createLinearGradient(0, dy, 0, topFeatherEnd);
+  topGrad.addColorStop(0, '#070b0c');
+  topGrad.addColorStop(1, 'rgba(7, 11, 12, 0)');
+  ctx.fillStyle = topGrad;
+  ctx.fillRect(0, dy - 1, canvasWidth, dh * 0.075);
+
+  const bottomFeatherStart = dy + dh * 0.7;
+  const bottomGrad = ctx.createLinearGradient(0, bottomFeatherStart, 0, dy + dh + 2);
+  bottomGrad.addColorStop(0, 'rgba(7, 11, 12, 0)');
+  bottomGrad.addColorStop(1, '#070b0c');
+  ctx.fillStyle = bottomGrad;
+  ctx.fillRect(0, bottomFeatherStart, canvasWidth, dh * 0.31);
 }
 
 function findClosestDecodedIndex(desiredIndex) {
@@ -124,10 +165,14 @@ function renderFrame(desiredIndex, force = false) {
   if (!canvasWidth || !canvasHeight) return;
 
   const exactBitmap = bitmaps.get(index);
+  const portraitPanChanged =
+    canvasWidth < canvasHeight && Math.abs(displayProgress - lastDrawnProgress) > 0.0005;
+
   if (exactBitmap) {
-    if (force || lastDrawnSourceIndex !== index) {
+    if (force || lastDrawnSourceIndex !== index || portraitPanChanged) {
       drawCover(exactBitmap);
       lastDrawnSourceIndex = index;
+      lastDrawnProgress = displayProgress;
     }
     return;
   }
@@ -146,9 +191,10 @@ function renderFrame(desiredIndex, force = false) {
   const currentDistance = frameDistance(lastDrawnSourceIndex, index);
   const candidateDistance = Math.abs(fallbackIndex - index);
 
-  if (force || candidateDistance < currentDistance) {
+  if (force || candidateDistance < currentDistance || portraitPanChanged) {
     drawCover(bitmaps.get(fallbackIndex));
     lastDrawnSourceIndex = fallbackIndex;
+    lastDrawnProgress = displayProgress;
   }
 }
 

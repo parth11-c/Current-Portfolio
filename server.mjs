@@ -47,15 +47,12 @@ const server = http.createServer(async (req, res) => {
 
     const ext = path.extname(resolvedPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const isImmutableMedia = ext === '.jpg' || ext === '.jpeg' || ext === '.png' || ext === '.webp';
 
     const data = await fs.readFile(resolvedPath);
     res.writeHead(200, {
       'Content-Type': contentType,
       'Content-Length': data.byteLength,
-      'Cache-Control': isImmutableMedia
-        ? 'public, max-age=3600'
-        : 'no-store, no-cache, must-revalidate',
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
     });
     if (req.method === 'HEAD') {
       res.end();

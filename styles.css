@@ -84,7 +84,8 @@ body {
   left: 0;
   z-index: 0;
   width: 100%;
-  height: 100dvh;
+  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
   pointer-events: none;
   background-color: var(--surface-bg);
@@ -746,14 +747,39 @@ body {
   border-bottom-color: var(--bone-primary);
 }
 
+/* Full-site MacBook Night Shift / vintage amber-yellow filter */
+.night-shift-warmth {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: rgba(255, 192, 92, 0.05);
+}
+
+.night-shift-filter {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: #ffd48a;
+  mix-blend-mode: multiply;
+}
+
 /* Native Contact Dialog */
 .contact-dialog {
   max-inline-size: min(30rem, calc(100vw - 2rem));
   padding: 1.5rem;
-  background-color: var(--surface-card-strong);
+  background-color: #13110c;
   color: var(--bone-primary);
   border: 1px solid var(--hairline-strong);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+  filter: sepia(0.28) saturate(1.18);
 }
 
 .contact-dialog::backdrop {
@@ -954,27 +980,77 @@ body {
 }
 
 @media (max-width: 767px) {
-  .editorial-card {
-    background: rgba(7, 11, 12, 0.42);
+  .poster-hud {
+    padding: 0.75rem 1rem;
+    gap: 0.65rem;
   }
-}
 
-@media (max-width: 560px) {
   .hud-nav {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  .hud-nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.85rem;
+    padding-block: 0.15rem;
+  }
+
+  .hud-nav ul::-webkit-scrollbar {
     display: none;
   }
 
-  .poster-hud {
-    justify-content: flex-end;
+  .hud-nav a {
+    font-size: 0.78rem;
+    letter-spacing: 0.13em;
+    white-space: nowrap;
+  }
+
+  .hud-cta {
+    min-block-size: 32px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    flex-shrink: 0;
   }
 
   .hero-stage {
     align-items: flex-end;
-    padding-bottom: 5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .hero-lockup {
+    max-inline-size: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(3.35rem, 13vw, 4.75rem);
+  }
+
+  .hero-tagline {
+    letter-spacing: 0.18em;
+    font-size: 0.8125rem;
+  }
+
+  #summary {
+    padding-top: clamp(4rem, 11dvh, 6.5rem);
+  }
+
+  .chapter {
+    padding-block: clamp(2.5rem, 7dvh, 4.5rem);
+  }
+
+  .editorial-card {
+    background: rgba(7, 11, 12, 0.34);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-inline-start-color: rgba(237, 234, 224, 0.24);
   }
 
   .hud-bottom-right {
-    bottom: 0.85rem;
+    bottom: 0.75rem;
     right: 0.85rem;
   }
 }
