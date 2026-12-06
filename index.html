@@ -46,7 +46,7 @@
       z-index: 10;
     }
   </style>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
@@ -61,7 +61,7 @@
     <nav class="hud-nav" aria-label="Primary">
       <ul>
         <li><a href="#hero" data-nav-target="hero" aria-current="location">Home</a></li>
-        <li><a href="#summary" data-nav-target="summary">Summary</a></li>
+        <li><a href="#summary" data-nav-target="summary">Profile</a></li>
         <li><a href="#experience" data-nav-target="experience">Experience</a></li>
         <li><a href="#projects" data-nav-target="projects">Projects</a></li>
         <li><a href="#skills" data-nav-target="skills">Skills</a></li>
@@ -132,7 +132,7 @@
   </aside>
 
   <main id="main-content" class="portfolio-flow" tabindex="-1">
-    <!-- Hero Poster Lockup (Left side, leaving portrait clear on right) -->
+    <!-- Hero Poster Lockup -->
     <section id="hero" class="hero-stage" aria-labelledby="hero-title">
       <div class="hero-lockup">
         <p class="hero-eyebrow">Software &amp; Data Engineer</p>
@@ -150,39 +150,257 @@
       </div>
     </section>
 
-    <!-- 01: Professional Summary & Education -->
+    <!-- 01: Monumental Profile & Education -->
     <section id="summary" class="chapter" aria-labelledby="summary-heading">
       <div class="chapter-rail">
-        <header class="chapter-header">
-          <p class="chapter-index">01 / Profile &amp; Education</p>
-          <h2 id="summary-heading" class="chapter-title">Summary</h2>
-        </header>
+        <p class="chapter-eyebrow">01 / Profile &middot; Batch 2026</p>
+        <h2 id="summary-heading" class="poster-headline">
+          <span>Data</span>
+          <span>Backend</span>
+          <span>Systems</span>
+        </h2>
+        <p class="poster-sub">SQL &middot; Python &middot; Java &middot; Spring Boot &middot; Snowflake &middot; Azure</p>
 
-        <article class="editorial-card">
-          <p class="lead-copy">
-            Final-year Computer Science Engineering undergraduate (Batch 2026) with a strong foundation in data engineering, data analysis, and software development.
-          </p>
-          <p class="body-copy">
-            Proficient in SQL, Python, and data processing frameworks, with hands-on experience building scalable backend systems using Java, Spring Boot, and MongoDB. Familiar with data warehousing concepts and modern data platforms including Snowflake and Databricks, alongside ETL processes, data pipelines, big data technologies, and BI tools such as Power BI and Tableau.
-          </p>
-          <p class="body-copy">
-            Grounded in machine learning fundamentals, AI/ML concepts, cloud technologies (Azure), data lakes, and analytics tools&mdash;focused on building intelligent, reliable systems through collaborative problem solving.
-          </p>
-        </article>
-
-        <article class="editorial-card education-card">
-          <div class="card-top-row">
-            <div>
-              <p class="card-kicker">Education</p>
-              <h3 class="card-heading">MIT-ADT Pune</h3>
-            </div>
-            <span class="card-date">Aug 2022 &ndash; Jun 2026</span>
+        <div class="poster-stat-row">
+          <div class="poster-stat">
+            <span class="stat-value">8.3<small>/10</small></span>
+            <span class="stat-label">MIT-ADT Pune &middot; B.Tech CSE &rsquo;26</span>
           </div>
-          <p class="card-subline">
-            B.Tech in Computer Science and Engineering &middot; <strong>CGPA: 8.3/10</strong>
-          </p>
-          <p class="coursework-label">Relevant Coursework</p>
-          <ul class="tag-list">
+          <button type="button" class="dossier-trigger" data-dossier="summary">
+            Read Full Profile &amp; Coursework +
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Monumental Experience -->
+    <section id="experience" class="chapter" aria-labelledby="experience-heading">
+      <div class="chapter-rail">
+        <p class="chapter-eyebrow">02 / Work Experience</p>
+        <h2 id="experience-heading" class="visually-hidden">Experience</h2>
+
+        <div class="poster-list">
+          <article class="poster-item">
+            <p class="item-meta">Freelance &middot; Remote</p>
+            <h3 class="item-display">Minesweeper Backend</h3>
+            <p class="item-sub">Spring Boot &middot; MongoDB &middot; Docker &middot; Render</p>
+            <button type="button" class="dossier-trigger" data-dossier="experience" data-focus-item="exp-freelance">
+              Role Details <span class="visually-hidden">for Minesweeper Backend</span> +
+            </button>
+          </article>
+
+          <article class="poster-item">
+            <p class="item-meta">Software Intern &middot; Summer 2024</p>
+            <h3 class="item-display">Softrronix</h3>
+            <p class="item-sub">Virtual Blood Bank &middot; REST APIs &middot; CI/CD</p>
+            <button type="button" class="dossier-trigger" data-dossier="experience" data-focus-item="exp-intern">
+              Role Details <span class="visually-hidden">for Softrronix</span> +
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Monumental Projects -->
+    <section id="projects" class="chapter" aria-labelledby="projects-heading">
+      <div class="chapter-rail">
+        <p class="chapter-eyebrow">03 / Selected Projects</p>
+        <h2 id="projects-heading" class="visually-hidden">Projects</h2>
+
+        <div class="poster-list">
+          <article class="poster-item project-card" data-project-index="0">
+            <p class="item-meta">01 &middot; 2024 &middot; Game Backend</p>
+            <h3 class="item-display">Mines Game</h3>
+            <p class="item-sub">Spring Boot &middot; MongoDB &middot; JWT &middot; Docker</p>
+            <div class="item-actions">
+              <button type="button" class="dossier-trigger" data-dossier="projects" data-focus-item="proj-mines">
+                Case Details <span class="visually-hidden">for Mines Game</span> +
+              </button>
+            </div>
+          </article>
+
+          <article class="poster-item project-card" data-project-index="1">
+            <p class="item-meta">02 &middot; 2025 &middot; Geolocation</p>
+            <h3 class="item-display">Travel App</h3>
+            <p class="item-sub">React Native &middot; Google Maps &middot; Location APIs</p>
+            <div class="item-actions">
+              <button type="button" class="dossier-trigger" data-dossier="projects" data-focus-item="proj-travel">
+                Case Details <span class="visually-hidden">for Travel App</span> +
+              </button>
+            </div>
+          </article>
+
+          <article class="poster-item project-card" data-project-index="2">
+            <p class="item-meta">03 &middot; 2025 &middot; Marketplace</p>
+            <h3 class="item-display">ClgMart</h3>
+            <p class="item-sub">Supabase &middot; React Native &middot; Payments</p>
+            <div class="item-actions">
+              <a href="https://clgmart.app" target="_blank" rel="noopener noreferrer" class="poster-live-link">
+                Live Demo <span class="visually-hidden">for ClgMart</span> &#8599;
+              </a>
+              <button type="button" class="dossier-trigger" data-dossier="projects" data-focus-item="proj-clgmart">
+                Case Details <span class="visually-hidden">for ClgMart</span> +
+              </button>
+            </div>
+          </article>
+
+          <article class="poster-item project-card" data-project-index="3">
+            <p class="item-meta">04 &middot; 2024 &middot; University Network</p>
+            <h3 class="item-display">Collab</h3>
+            <p class="item-sub">Supabase &middot; React Native &middot; Plagiarism Check</p>
+            <div class="item-actions">
+              <a href="https://collab-teal-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="poster-live-link">
+                Live Demo <span class="visually-hidden">for Collab</span> &#8599;
+              </a>
+              <button type="button" class="dossier-trigger" data-dossier="projects" data-focus-item="proj-collab">
+                Case Details <span class="visually-hidden">for Collab</span> +
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Monumental Skills Stack -->
+    <section id="skills" class="chapter" aria-labelledby="skills-heading">
+      <div class="chapter-rail">
+        <p class="chapter-eyebrow">04 / Core Capabilities</p>
+        <h2 id="skills-heading" class="visually-hidden">Skills</h2>
+
+        <div class="poster-list">
+          <div class="poster-item">
+            <p class="item-meta">Data Engineering &amp; BI</p>
+            <p class="item-display item-display-sm">SQL &middot; Python &middot; Snowflake</p>
+            <p class="item-sub">Databricks &middot; ETL Pipelines &middot; Power BI &middot; Tableau</p>
+          </div>
+
+          <div class="poster-item">
+            <p class="item-meta">Backend &amp; Systems</p>
+            <p class="item-display item-display-sm">Java &middot; Spring Boot</p>
+            <p class="item-sub">REST APIs &middot; Microservices &middot; DSA &middot; React Native</p>
+          </div>
+
+          <div class="poster-item">
+            <p class="item-meta">Databases, Cloud &amp; AI</p>
+            <p class="item-display item-display-sm">Docker &middot; AWS &middot; Azure</p>
+            <p class="item-sub">PostgreSQL &middot; MongoDB &middot; Supabase &middot; ML &amp; GenAI</p>
+          </div>
+        </div>
+
+        <button type="button" class="dossier-trigger" data-dossier="skills">
+          View All 35+ Technologies &amp; Tools +
+        </button>
+      </div>
+    </section>
+
+    <!-- 05: Leadership & Certifications -->
+    <section id="leadership" class="chapter" aria-labelledby="leadership-heading">
+      <div class="chapter-rail">
+        <p class="chapter-eyebrow">05 / Leadership &amp; Credentials</p>
+        <h2 id="leadership-heading" class="visually-hidden">Leadership</h2>
+
+        <div class="poster-list">
+          <article class="poster-item">
+            <p class="item-meta">2023 &ndash; 2025 &middot; Teaching</p>
+            <h3 class="item-display item-display-sm">Peer Mentoring</h3>
+            <p class="item-sub">Java &middot; OOP &middot; DSA &middot; Full-Stack Workshops</p>
+          </article>
+
+          <article class="poster-item">
+            <p class="item-meta">2023 &ndash; 2025 &middot; Best Club Award</p>
+            <h3 class="item-display item-display-sm">ACES Club</h3>
+            <p class="item-sub">Official Web Lead &middot; 100+ AI Workshop &middot; Tech Events</p>
+          </article>
+
+          <article class="poster-item">
+            <p class="item-meta">4 Verified Credentials</p>
+            <h3 class="item-display item-display-sm">Certifications</h3>
+            <p class="item-sub">Google Android &middot; Java Full Stack &middot; Deep Learning &middot; CNN</p>
+          </article>
+        </div>
+
+        <button type="button" class="dossier-trigger" data-dossier="leadership">
+          Full Leadership &amp; Certifications +
+        </button>
+      </div>
+    </section>
+
+    <!-- 06: Monumental Contact Finale -->
+    <section id="contact" class="chapter chapter-footer" aria-labelledby="contact-heading">
+      <div class="chapter-rail">
+        <p class="chapter-eyebrow">06 / Batch 2026 &middot; Open to Roles</p>
+        <h2 id="contact-heading" class="poster-headline">
+          <span>Let&rsquo;s</span>
+          <span>Connect</span>
+        </h2>
+
+        <div class="poster-contact-stack">
+          <a href="mailto:parthbhende11@gmail.com" class="poster-contact-link">
+            parthbhende11@gmail.com
+          </a>
+          <a href="tel:8379069905" class="poster-contact-link">
+            +91 8379069905
+          </a>
+          <div class="item-actions">
+            <a href="https://github.com/parth11-c" target="_blank" rel="noopener noreferrer" class="poster-live-link">
+              GitHub &#8599;
+            </a>
+            <a href="https://www.linkedin.com/in/parth-bhende" target="_blank" rel="noopener noreferrer" class="poster-live-link">
+              LinkedIn &#8599;
+            </a>
+            <button type="button" class="dossier-trigger" data-dossier="summary">
+              Open Full Dossier +
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over Full Resume Dossier Drawer -->
+  <dialog id="dossier-dialog" class="dossier-dialog" closedby="any" aria-labelledby="dossier-title">
+    <div class="dossier-head">
+      <div class="dossier-head-top">
+        <div>
+          <p class="chapter-eyebrow">Complete Resume Archive</p>
+          <h2 id="dossier-title" class="dialog-title">Parth P Bhende</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" aria-label="Close resume dossier">&times;</button>
+        </form>
+      </div>
+
+      <div class="dossier-tabs" role="tablist" aria-label="Dossier sections">
+        <button type="button" role="tab" class="dossier-tab" data-tab="summary" aria-selected="true">Profile</button>
+        <button type="button" role="tab" class="dossier-tab" data-tab="experience" aria-selected="false">Experience</button>
+        <button type="button" role="tab" class="dossier-tab" data-tab="projects" aria-selected="false">Projects</button>
+        <button type="button" role="tab" class="dossier-tab" data-tab="skills" aria-selected="false">Skills</button>
+        <button type="button" role="tab" class="dossier-tab" data-tab="leadership" aria-selected="false">Leadership</button>
+      </div>
+    </div>
+
+    <div class="dossier-body">
+      <section class="dossier-panel" data-panel="summary">
+        <h3 class="dossier-heading">Professional Summary</h3>
+        <p class="dossier-copy">
+          Final-year Computer Science Engineering undergraduate (Batch 2026) with a strong foundation in data engineering, data analysis, and software development. Proficient in SQL, Python, and data processing frameworks, with hands-on experience building scalable backend systems using Java, Spring Boot, and MongoDB.
+        </p>
+        <p class="dossier-copy">
+          Familiar with data warehousing concepts and modern data platforms such as Snowflake and Databricks, along with exposure to ETL processes, data pipelines, and big data technologies. Experienced in working with BI tools such as Power BI and Tableau for data visualization.
+        </p>
+        <p class="dossier-copy">
+          Strong understanding of machine learning fundamentals and data-driven problem solving, with practical exposure to AI/ML concepts. Enthusiastic about leveraging cloud technologies (Azure), data lakes, and analytics tools to build intelligent systems.
+        </p>
+
+        <h3 class="dossier-heading">Education</h3>
+        <div class="dossier-block">
+          <div class="dossier-row">
+            <strong>MIT-ADT Pune</strong>
+            <span>Aug 2022 &ndash; Jun 2026</span>
+          </div>
+          <p class="dossier-copy">B.Tech in Computer Science and Engineering &middot; <strong>CGPA: 8.3/10</strong></p>
+          <p class="dossier-label">Relevant Coursework</p>
+          <ul class="dossier-tags">
             <li>OOPs</li>
             <li>DBMS</li>
             <li>Machine Learning</li>
@@ -192,325 +410,211 @@
             <li>Artificial Intelligence</li>
             <li>Advanced Data Structures &amp; Algorithms</li>
           </ul>
-        </article>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 02: Work Experience -->
-    <section id="experience" class="chapter" aria-labelledby="experience-heading">
-      <div class="chapter-rail">
-        <header class="chapter-header">
-          <p class="chapter-index">02 / Industry &amp; Freelance</p>
-          <h2 id="experience-heading" class="chapter-title">Experience</h2>
-        </header>
-
-        <article class="editorial-card">
-          <div class="card-top-row">
-            <div>
-              <p class="card-kicker">Freelance Developer</p>
-              <h3 class="card-heading">Minesweeper Game</h3>
-            </div>
-            <span class="card-date">Remote</span>
+      <section class="dossier-panel" data-panel="experience" hidden>
+        <h3 class="dossier-heading">Work Experience</h3>
+        <div id="exp-freelance" class="dossier-block">
+          <div class="dossier-row">
+            <strong>Freelance Developer &mdash; Minesweeper Game</strong>
+            <span>Remote</span>
           </div>
-          <ul class="bullet-list">
-            <li>Engineered and deployed the backend for an online Minesweeper-style game with real-time interactivity using <strong>Spring Boot</strong> and <strong>MongoDB</strong>.</li>
+          <ul class="dossier-bullets">
+            <li>Engineered and deployed the backend for an online Minesweeper-style game with real-time interactivity using Spring Boot and MongoDB.</li>
             <li>Designed secure RESTful APIs for player actions, game logic, and leaderboards, ensuring session consistency and fault tolerance.</li>
-            <li>Containerized the service and deployed using <strong>Docker</strong> on Render.</li>
+            <li>Containerized the service and deployed using Docker on Render.</li>
           </ul>
-        </article>
+        </div>
 
-        <article class="editorial-card">
-          <div class="card-top-row">
-            <div>
-              <p class="card-kicker">Software Development Intern</p>
-              <h3 class="card-heading">Softrronix Software Services</h3>
-            </div>
-            <span class="card-date">Summer 2024</span>
+        <div id="exp-intern" class="dossier-block">
+          <div class="dossier-row">
+            <strong>Software Development Intern &mdash; Softrronix Software Services</strong>
+            <span>Summer 2024</span>
           </div>
-          <ul class="bullet-list">
-            <li>Developed a <strong>Virtual Blood Bank</strong> application using Spring Boot and MongoDB to automate donor registration and request processing.</li>
+          <ul class="dossier-bullets">
+            <li>Developed a Virtual Blood Bank application using Spring Boot and MongoDB to automate donor registration and request processing.</li>
             <li>Implemented secure REST APIs and integrated a responsive frontend, improving operational efficiency and user experience.</li>
-            <li>Participated in code reviews and CI workflows using <strong>Git</strong> and <strong>GitHub</strong>.</li>
+            <li>Participated in code reviews and CI workflows using Git and GitHub.</li>
           </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03: Project Work -->
-    <section id="projects" class="chapter" aria-labelledby="projects-heading">
-      <div class="chapter-rail">
-        <header class="chapter-header">
-          <p class="chapter-index">03 / Selected Builds</p>
-          <h2 id="projects-heading" class="chapter-title">Projects</h2>
-        </header>
-
-        <div class="project-stack">
-          <article class="editorial-card project-card" data-project-index="0">
-            <div class="card-top-row">
-              <div>
-                <p class="card-kicker">Backend &amp; Game Logic</p>
-                <h3 class="card-heading">Mines Game</h3>
-              </div>
-              <span class="card-date">2024</span>
-            </div>
-            <p class="body-copy">
-              Developed backend for a Minesweeper-style game using Spring Boot and MongoDB. Implemented randomized mine placement, tile revealing, flagging, and win/loss determination with JWT authentication and Docker deployment.
-            </p>
-            <ul class="tag-list">
-              <li>Spring Boot</li>
-              <li>MongoDB</li>
-              <li>Docker</li>
-              <li>React Native</li>
-            </ul>
-          </article>
-
-          <article class="editorial-card project-card" data-project-index="1">
-            <div class="card-top-row">
-              <div>
-                <p class="card-kicker">Community &amp; Geolocation</p>
-                <h3 class="card-heading">Travel Location Sharing App</h3>
-              </div>
-              <span class="card-date">2025</span>
-            </div>
-            <p class="body-copy">
-              Community-driven travel platform where users upload real images of places and share authentic travel experiences. Built single-click Google Maps navigation and visitor marking functionality to track real visits.
-            </p>
-            <ul class="tag-list">
-              <li>React Native</li>
-              <li>Backend APIs</li>
-              <li>Location Services</li>
-              <li>Google Maps Integration</li>
-            </ul>
-          </article>
-
-          <article class="editorial-card project-card" data-project-index="2">
-            <div class="card-top-row">
-              <div>
-                <p class="card-kicker">Student Marketplace</p>
-                <h3 class="card-heading">ClgMart Mart</h3>
-              </div>
-              <span class="card-date">2025</span>
-            </div>
-            <p class="body-copy">
-              Platform where students buy and sell academic projects. Implemented authentication, project listing, secure payment simulation, responsive cross-device UI, categorization, search filters, and a peer review system.
-            </p>
-            <div class="card-footer-row">
-              <ul class="tag-list">
-                <li>Supabase</li>
-                <li>React Native</li>
-              </ul>
-              <a href="https://clgmart.app" target="_blank" rel="noopener noreferrer" class="demo-link">
-                Live Demo &#8599;
-              </a>
-            </div>
-          </article>
-
-          <article class="editorial-card project-card" data-project-index="3">
-            <div class="card-top-row">
-              <div>
-                <p class="card-kicker">University Collaboration</p>
-                <h3 class="card-heading">Collab &mdash; Collaborative Platform for Students</h3>
-              </div>
-              <span class="card-date">2024</span>
-            </div>
-            <p class="body-copy">
-              Unified online project collaboration platform enabling students and faculty across universities to showcase and share projects, featuring project feeds and plagiarism detection for interdisciplinary teamwork.
-            </p>
-            <div class="card-footer-row">
-              <ul class="tag-list">
-                <li>Supabase</li>
-                <li>React Native</li>
-              </ul>
-              <a href="https://collab-teal-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="demo-link">
-                Live Demo &#8599;
-              </a>
-            </div>
-          </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 04: Technical Skills -->
-    <section id="skills" class="chapter" aria-labelledby="skills-heading">
-      <div class="chapter-rail">
-        <header class="chapter-header">
-          <p class="chapter-index">04 / Technologies &amp; Tools</p>
-          <h2 id="skills-heading" class="chapter-title">Skills</h2>
-        </header>
-
-        <div class="skill-filters" role="group" aria-label="Filter skill categories">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data &amp; AI/ML</button>
-          <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend &amp; Web</button>
-          <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false">DB &amp; Cloud</button>
-        </div>
-
-        <div class="skills-grid">
-          <article class="editorial-card skill-group" data-category="data">
-            <h3 class="card-heading">Data Engineering, BI &amp; AI/ML</h3>
-            <ul class="tag-list">
-              <li>SQL</li>
-              <li>Python (Basic)</li>
-              <li>ETL Pipelines</li>
-              <li>Data Cleaning &amp; Transformation</li>
-              <li>Data Modeling</li>
-              <li>Batch Processing</li>
-              <li>Snowflake</li>
-              <li>Databricks</li>
-              <li>Power BI</li>
-              <li>Tableau</li>
-              <li>Basic Machine Learning Concepts</li>
-              <li>Generative AI (Foundational Understanding)</li>
-            </ul>
-          </article>
-
-          <article class="editorial-card skill-group" data-category="backend">
-            <h3 class="card-heading">Backend, Languages &amp; Web</h3>
-            <ul class="tag-list">
-              <li>Java</li>
-              <li>Spring Boot</li>
-              <li>REST APIs</li>
-              <li>Microservices (Basic)</li>
-              <li>Object-Oriented Programming (OOP)</li>
-              <li>Data Structures &amp; Algorithms</li>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript (Basic)</li>
-              <li>React Native</li>
-              <li>Postman</li>
-              <li>Software Development</li>
-            </ul>
-          </article>
-
-          <article class="editorial-card skill-group" data-category="cloud">
-            <h3 class="card-heading">Databases, Cloud &amp; DevOps</h3>
-            <ul class="tag-list">
-              <li>PostgreSQL</li>
-              <li>MySQL</li>
-              <li>MongoDB</li>
-              <li>Supabase</li>
-              <li>DBMS</li>
-              <li>Docker</li>
-              <li>CI/CD</li>
-              <li>AWS EC2</li>
-              <li>Azure (Data Lakes &amp; Cloud Exposure)</li>
-              <li>Linux (Basic)</li>
-              <li>Shell Scripting (Basic)</li>
-              <li>Networking Fundamentals</li>
-              <li>Cloud Fundamentals</li>
-              <li>Git</li>
-              <li>GitHub</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05: Leadership, Extracurricular & Certifications -->
-    <section id="leadership" class="chapter" aria-labelledby="leadership-heading">
-      <div class="chapter-rail">
-        <header class="chapter-header">
-          <p class="chapter-index">05 / Community &amp; Credentials</p>
-          <h2 id="leadership-heading" class="chapter-title">Leadership</h2>
-        </header>
-
-        <article class="editorial-card">
-          <div class="card-top-row">
-            <div>
-              <p class="card-kicker">Teaching &amp; Guidance</p>
-              <h3 class="card-heading">Academic Mentoring &amp; Peer Teaching</h3>
-            </div>
-            <span class="card-date">2023 &ndash; 2025</span>
+      <section class="dossier-panel" data-panel="projects" hidden>
+        <h3 class="dossier-heading">Project Work</h3>
+        <div id="proj-mines" class="dossier-block">
+          <div class="dossier-row">
+            <strong>Mines Game</strong>
+            <span>2024</span>
           </div>
-          <ul class="bullet-list">
-            <li>Conducted structured teaching sessions on <strong>Java &amp; Object-Oriented Programming</strong> (inheritance, polymorphism, abstraction, and design principles).</li>
-            <li>Facilitated peer learning in <strong>Data Structures &amp; Algorithms</strong>, complexity analysis, and step-by-step problem solving.</li>
-            <li>Led informal workshops on full-stack development, backend systems, APIs, and code reviews; mentored undergraduates individually, with several earning internships and academic project recognition.</li>
-          </ul>
-        </article>
-
-        <article class="editorial-card">
-          <div class="card-top-row">
-            <div>
-              <p class="card-kicker">Technical &amp; Community Contributor</p>
-              <h3 class="card-heading">ACES Club</h3>
-            </div>
-            <span class="card-date">2023 &ndash; 2025</span>
-          </div>
-          <ul class="bullet-list">
-            <li>Designed and developed the official ACES Club website (<a href="https://www.acesmitadt.com" target="_blank" rel="noopener noreferrer" class="inline-link">www.acesmitadt.com</a>), improving digital presence and event visibility.</li>
-            <li>Contributed to technical and organizational initiatives that led the club to receive the <strong>&ldquo;Best Club&rdquo;</strong> award.</li>
-            <li>Organized and delivered an <strong>AI Tools &amp; Productivity Workshop</strong> for 100+ participants and coordinated technical quizzes, coding competitions, and socio-cultural events.</li>
-          </ul>
-        </article>
-
-        <article class="editorial-card">
-          <div class="card-top-row">
-            <div>
-              <p class="card-kicker">Social Impact</p>
-              <h3 class="card-heading">Social Outreach &amp; Community Service</h3>
-            </div>
-            <span class="card-date">2023 &ndash; 2025</span>
-          </div>
-          <ul class="bullet-list">
-            <li>Organized and led college-wide donation drives collecting clothing and essential items from student volunteers.</li>
-            <li>Coordinated distribution efforts to orphanages and underprivileged communities, managing logistics, outreach planning, and volunteer coordination.</li>
-          </ul>
-        </article>
-
-        <article class="editorial-card">
-          <p class="card-kicker">Verified Credentials</p>
-          <h3 class="card-heading">Certifications</h3>
-          <ul class="cert-list">
-            <li>Google Android Developer</li>
-            <li>Java Full Stack Developer</li>
-            <li>Neural Networks and Deep Learning</li>
-            <li>Convolutional Neural Networks</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- 06: Contact Section -->
-    <section id="contact" class="chapter chapter-footer" aria-labelledby="contact-heading">
-      <div class="chapter-rail">
-        <header class="chapter-header">
-          <p class="chapter-index">06 / Connect</p>
-          <h2 id="contact-heading" class="chapter-title">Contact</h2>
-        </header>
-
-        <div class="editorial-card contact-card">
-          <p class="lead-copy">
-            Open to Data Engineering, Backend, and Software Development roles (Batch 2026).
+          <p class="dossier-copy">
+            Developed backend for a Minesweeper-style game using Spring Boot and MongoDB. Implemented game logic including randomized mine placement, tile revealing, flagging, and win/loss determination. Integrated JWT authentication and deployed using Docker.
           </p>
-          <dl class="contact-grid">
-            <div>
-              <dt>Email</dt>
-              <dd><a href="mailto:parthbhende11@gmail.com">parthbhende11@gmail.com</a></dd>
-            </div>
-            <div>
-              <dt>Phone</dt>
-              <dd><a href="tel:8379069905">8379069905</a></dd>
-            </div>
-            <div>
-              <dt>GitHub</dt>
-              <dd><a href="https://github.com/parth11-c" target="_blank" rel="noopener noreferrer">github.com/parth11-c</a></dd>
-            </div>
-            <div>
-              <dt>LinkedIn</dt>
-              <dd><a href="https://www.linkedin.com/in/parth-bhende" target="_blank" rel="noopener noreferrer">linkedin.com/in/parth-bhende</a></dd>
-            </div>
-          </dl>
+          <ul class="dossier-tags">
+            <li>Spring Boot</li>
+            <li>MongoDB</li>
+            <li>Docker</li>
+            <li>React Native</li>
+          </ul>
         </div>
-      </div>
-    </section>
-  </main>
+
+        <div id="proj-travel" class="dossier-block">
+          <div class="dossier-row">
+            <strong>Travel Location Sharing App</strong>
+            <span>2025</span>
+          </div>
+          <p class="dossier-copy">
+            Developed a community-driven travel platform where users upload real images of places and share authentic travel experiences. Implemented location-based navigation allowing users to open destinations directly in Google Maps with a single click, and added visitor marking functionality to track real visits.
+          </p>
+          <ul class="dossier-tags">
+            <li>React Native</li>
+            <li>Backend APIs</li>
+            <li>Location Services</li>
+            <li>Google Maps Integration</li>
+          </ul>
+        </div>
+
+        <div id="proj-clgmart" class="dossier-block">
+          <div class="dossier-row">
+            <strong>ClgMart Mart</strong>
+            <span>2025</span>
+          </div>
+          <p class="dossier-copy">
+            Developed a platform where students can buy and sell academic projects. Implemented authentication, project listing, and secure transactions with a responsive interface, payment simulation, categorization, search filters, and a review system.
+          </p>
+          <div class="dossier-row">
+            <ul class="dossier-tags">
+              <li>Supabase</li>
+              <li>React Native</li>
+            </ul>
+            <a href="https://clgmart.app" target="_blank" rel="noopener noreferrer" class="poster-live-link">Live Demo &#8599;</a>
+          </div>
+        </div>
+
+        <div id="proj-collab" class="dossier-block">
+          <div class="dossier-row">
+            <strong>Collab (Collaborative Platform for Students)</strong>
+            <span>2024</span>
+          </div>
+          <p class="dossier-copy">
+            Unified Online Project Collaboration Platform enabling students and faculty across universities to showcase and share projects, featuring project feeds and plagiarism detection to promote innovation and interdisciplinary teamwork.
+          </p>
+          <div class="dossier-row">
+            <ul class="dossier-tags">
+              <li>Supabase</li>
+              <li>React Native</li>
+            </ul>
+            <a href="https://collab-teal-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="poster-live-link">Live Demo &#8599;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="dossier-panel" data-panel="skills" hidden>
+        <h3 class="dossier-heading">Data Engineering, BI &amp; AI/ML</h3>
+        <ul class="dossier-tags">
+          <li>SQL</li>
+          <li>Python (Basic)</li>
+          <li>ETL Pipelines</li>
+          <li>Data Cleaning &amp; Transformation</li>
+          <li>Data Modeling</li>
+          <li>Batch Processing</li>
+          <li>Snowflake</li>
+          <li>Databricks</li>
+          <li>Power BI</li>
+          <li>Tableau</li>
+          <li>Basic Machine Learning Concepts</li>
+          <li>Generative AI (Foundational Understanding)</li>
+        </ul>
+
+        <h3 class="dossier-heading">Backend, Languages &amp; Web</h3>
+        <ul class="dossier-tags">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>REST APIs</li>
+          <li>Microservices (Basic)</li>
+          <li>Object-Oriented Programming (OOP)</li>
+          <li>Data Structures &amp; Algorithms</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript (Basic)</li>
+          <li>React Native</li>
+          <li>Postman</li>
+          <li>Software Development</li>
+        </ul>
+
+        <h3 class="dossier-heading">Databases, Cloud &amp; DevOps</h3>
+        <ul class="dossier-tags">
+          <li>PostgreSQL</li>
+          <li>MySQL</li>
+          <li>MongoDB</li>
+          <li>Supabase</li>
+          <li>DBMS</li>
+          <li>Docker</li>
+          <li>CI/CD</li>
+          <li>AWS EC2</li>
+          <li>Azure (Cloud &amp; Data Lakes)</li>
+          <li>Linux (Basic)</li>
+          <li>Shell Scripting (Basic)</li>
+          <li>Networking Fundamentals</li>
+          <li>Cloud Fundamentals</li>
+          <li>Git</li>
+          <li>GitHub</li>
+        </ul>
+      </section>
+
+      <section class="dossier-panel" data-panel="leadership" hidden>
+        <h3 class="dossier-heading">Leadership &amp; Extracurricular</h3>
+        <div class="dossier-block">
+          <div class="dossier-row">
+            <strong>Academic Mentoring &amp; Peer Teaching</strong>
+            <span>2023 &ndash; 2025</span>
+          </div>
+          <ul class="dossier-bullets">
+            <li>Conducted structured teaching sessions on Java and Object-Oriented Programming (inheritance, polymorphism, abstraction, and design principles).</li>
+            <li>Facilitated peer learning sessions in Data Structures &amp; Algorithms focusing on complexity analysis and step-by-step problem solving.</li>
+            <li>Mentored undergraduates individually on projects and career planning (several mentees earned internships and project recognition) and led full-stack/API workshops and code reviews.</li>
+          </ul>
+        </div>
+
+        <div class="dossier-block">
+          <div class="dossier-row">
+            <strong>ACES Club &mdash; Technical &amp; Community Contributor</strong>
+            <span>2023 &ndash; 2025</span>
+          </div>
+          <ul class="dossier-bullets">
+            <li>Designed and developed the official ACES Club website (<a href="https://www.acesmitadt.com" target="_blank" rel="noopener noreferrer" class="inline-link">www.acesmitadt.com</a>).</li>
+            <li>Contributed to technical and organizational initiatives that led the club to receive the &ldquo;Best Club&rdquo; award.</li>
+            <li>Organized and delivered an AI Tools &amp; Productivity Workshop for 100+ participants and coordinated quizzes, coding competitions, and socio-cultural events.</li>
+          </ul>
+        </div>
+
+        <div class="dossier-block">
+          <div class="dossier-row">
+            <strong>Social Outreach &amp; Community Service</strong>
+            <span>2023 &ndash; 2025</span>
+          </div>
+          <ul class="dossier-bullets">
+            <li>Organized and led college-wide donation drives collecting clothing and essential items from student volunteers.</li>
+            <li>Coordinated distribution efforts to orphanages and underprivileged communities, managing logistics, volunteer coordination, and outreach planning.</li>
+          </ul>
+        </div>
+
+        <h3 class="dossier-heading">Certifications</h3>
+        <ul class="dossier-bullets">
+          <li>Google Android Developer</li>
+          <li>Java Full Stack Developer</li>
+          <li>Neural Networks and Deep Learning</li>
+          <li>Convolutional Neural Networks</li>
+        </ul>
+      </section>
+    </div>
+  </dialog>
 
   <!-- Native Contact Dialog triggered by Top-Right CTA -->
   <dialog id="contact-dialog" class="contact-dialog" closedby="any" aria-labelledby="dialog-title">
     <div class="dialog-header">
       <div>
-        <p class="chapter-index">Direct Channels</p>
+        <p class="chapter-eyebrow">Direct Channels</p>
         <h2 id="dialog-title" class="dialog-title">Parth P Bhende</h2>
       </div>
       <form method="dialog">
@@ -518,7 +622,7 @@
       </form>
     </div>
 
-    <p class="body-copy">
+    <p class="dossier-copy">
       Final-year B.Tech CSE undergraduate at MIT-ADT Pune (CGPA 8.3/10), building backend systems, ETL data pipelines, and analytics solutions.
     </p>
 
@@ -547,6 +651,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="app.js?v=8"></script>
 </body>
 </html>

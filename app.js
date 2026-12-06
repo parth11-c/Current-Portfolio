@@ -624,31 +624,73 @@ if (reelJumpLink) {
 
 updateSpotlight(0);
 
-// 4. Skills Domain Filters
-const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
-const skillGroups = Array.from(document.querySelectorAll('.skill-group[data-category]'));
+// 4. Slide-Over Resume Dossier Drawer
+const dossierDialog = document.getElementById('dossier-dialog');
+const dossierTabs = Array.from(document.querySelectorAll('.dossier-tab[data-tab]'));
+const dossierPanels = Array.from(document.querySelectorAll('.dossier-panel[data-panel]'));
+const dossierTriggers = Array.from(document.querySelectorAll('.dossier-trigger[data-dossier]'));
 
-for (const btn of filterButtons) {
-  btn.addEventListener('click', () => {
-    const selected = btn.dataset.filter;
-    for (const other of filterButtons) {
-      other.setAttribute('aria-pressed', String(other === btn));
+function activateDossierTab(tabName, focusItemId = null) {
+  for (const tab of dossierTabs) {
+    const isActive = tab.dataset.tab === tabName;
+    tab.setAttribute('aria-selected', String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
+  }
+  for (const panel of dossierPanels) {
+    panel.hidden = panel.dataset.panel !== tabName;
+  }
+  for (const block of document.querySelectorAll('.dossier-block.is-highlighted')) {
+    block.classList.remove('is-highlighted');
+  }
+  if (focusItemId) {
+    const targetEl = document.getElementById(focusItemId);
+    if (targetEl) {
+      targetEl.classList.add('is-highlighted');
+      requestAnimationFrame(() => {
+        targetEl.scrollIntoView({ block: 'nearest' });
+      });
     }
-    for (const group of skillGroups) {
-      group.hidden = selected !== 'all' && group.dataset.category !== selected;
+  }
+}
+
+dossierTabs.forEach((tab, idx) => {
+  tab.addEventListener('click', () => {
+    activateDossierTab(tab.dataset.tab);
+  });
+  tab.addEventListener('keydown', (event) => {
+    let nextIdx = -1;
+    if (event.key === 'ArrowRight') nextIdx = (idx + 1) % dossierTabs.length;
+    else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + dossierTabs.length) % dossierTabs.length;
+    else if (event.key === 'Home') nextIdx = 0;
+    else if (event.key === 'End') nextIdx = dossierTabs.length - 1;
+    if (nextIdx !== -1) {
+      event.preventDefault();
+      const nextTab = dossierTabs[nextIdx];
+      activateDossierTab(nextTab.dataset.tab);
+      nextTab.focus();
     }
-    targetProgress = getScrollProgress();
-    startAnimationLoop();
+  });
+});
+
+for (const trigger of dossierTriggers) {
+  trigger.addEventListener('click', () => {
+    if (!dossierDialog) return;
+    activateDossierTab(trigger.dataset.dossier, trigger.dataset.focusItem || null);
+    if (!dossierDialog.open) {
+      dossierDialog.showModal();
+    }
   });
 }
 
-// 5. Fallback Card Reveal when CSS Scroll-Driven view() is unsupported
+// 5. Fallback Reveal when CSS Scroll-Driven view() is unsupported
 if (
   !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
   !prefersReducedMotion &&
   'IntersectionObserver' in window
 ) {
-  const revealCards = Array.from(document.querySelectorAll('.editorial-card'));
+  const revealTargets = Array.from(
+    document.querySelectorAll('.poster-item, .poster-headline')
+  );
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       for (const entry of entries) {
@@ -661,8 +703,8 @@ if (
     { threshold: 0.12 }
   );
 
-  for (const card of revealCards) {
-    card.classList.add('js-reveal');
-    revealObserver.observe(card);
+  for (const target of revealTargets) {
+    target.classList.add('js-reveal');
+    revealObserver.observe(target);
   }
 }
