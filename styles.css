@@ -747,39 +747,14 @@ body {
   border-bottom-color: var(--bone-primary);
 }
 
-/* Full-site MacBook Night Shift / vintage amber-yellow filter */
-.night-shift-warmth {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 9998;
-  pointer-events: none;
-  background: rgba(255, 192, 92, 0.05);
-}
-
-.night-shift-filter {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 9999;
-  pointer-events: none;
-  background: #ffd48a;
-  mix-blend-mode: multiply;
-}
-
 /* Native Contact Dialog */
 .contact-dialog {
   max-inline-size: min(30rem, calc(100vw - 2rem));
   padding: 1.5rem;
-  background-color: #13110c;
+  background-color: var(--surface-card-strong);
   color: var(--bone-primary);
   border: 1px solid var(--hairline-strong);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
-  filter: sepia(0.28) saturate(1.18);
 }
 
 .contact-dialog::backdrop {
